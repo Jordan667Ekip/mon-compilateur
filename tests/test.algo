@@ -1,0 +1,18 @@
+Algorithme Test
+Variables 
+    i,n:Entier;
+    t: Tableau[10] De Entier;
+Debut
+ 	lire(n);
+	pour i <- 0 JusquA n-1 Faire 
+		t[i]<- i*2;
+	FinPour
+	TantQue n>0 Faire 
+		Ecrire(t[n]);
+		n <- n-1;
+	FinTanque;
+        Repeter 
+	         n <-n+1;
+        JusquA n=10;
+Fin
+
