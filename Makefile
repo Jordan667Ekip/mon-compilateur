@@ -26,8 +26,10 @@ LEXER_C     = lex.yy.c
 
 all: $(TARGET)
 
-$(PARSER_C) $(PARSER_H): src/parser.y src/ast.h
+$(PARSER_C): src/parser.y src/ast.h
 	$(BISON) -d -v -o $(PARSER_C) src/parser.y
+
+$(PARSER_H): $(PARSER_C) ;
 
 $(LEXER_C): src/lexer.l $(PARSER_H) src/tokens.h
 	$(FLEX) -o $(LEXER_C) src/lexer.l
@@ -35,8 +37,7 @@ $(LEXER_C): src/lexer.l $(PARSER_H) src/tokens.h
 $(TARGET): $(PARSER_C) $(LEXER_C) src/ast.c src/main.c
 	$(CC) $(CFLAGS) -o $(TARGET) $(PARSER_C) $(LEXER_C) src/ast.c src/main.c
 
-$(TEST_LEXER): $(PARSER_H) src/lexer.l tests/test_lexer.c
-	$(FLEX) -o $(LEXER_C) src/lexer.l
+$(TEST_LEXER): $(LEXER_C) $(PARSER_H) tests/test_lexer.c
 	$(CC) $(CFLAGS) -DLEXER_STANDALONE -o $(TEST_LEXER) $(LEXER_C) tests/test_lexer.c
 
 check-conflicts: $(PARSER_C)

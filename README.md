@@ -6,6 +6,7 @@ Compilateur d'un langage algorithmique en français centré sur les **déclarati
 
 - `docs/grammaire.txt` : Grammaire formelle $G = (N, T, P, S)$ de référence.
 - `docs/analyse_syntaxique_theorique.md` : **Livrable Tâche 04** (étude des productions BNF/EBNF, priorités et associativités, vérification LALR(1), exemples complets d'analyses syntaxiques et d'AST).
+- `docs/explication_complete_travail.md` : **Guide explicatif détaillé** du projet (architecture de bout en bout, rôle de chaque fichier, fonctionnement interne de `src/parser.y` et questions/réponses de soutenance).
 - `src/lexer.l` & `src/tokens.h` : Analyseur lexical Flex unifié avec Bison (support `LF` Linux, `CRLF` Windows, BOM UTF-8 et mots-clés accentués).
 - `src/parser.y` : **Livrable Tâche 05** — Analyseur syntaxique Bison (`%start programme`, **0 conflit Shift/Reduce, 0 conflit Reduce/Reduce**).
 - `src/ast.h` & `src/ast.c` : Arbre Syntaxique Abstrait (construction, affichage structuré `--ast` et libération mémoire).

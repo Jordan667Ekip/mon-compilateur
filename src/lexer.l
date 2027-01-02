@@ -87,8 +87,8 @@ static char *lexer_strdup(const char *src) {
 
 [0-9]+"."[0-9]+                     { yylval.reel   = atof(yytext); return REEL_LIT; }
 [0-9]+                              { yylval.entier = atoi(yytext); return ENTIER_LIT; }
-\"[^"\r\n]*\"                       { yylval.chaine = lexer_strdup(yytext); return CHAINE_LIT; }
-\"[^"\r\n]*                         {
+\"([^"\\\r\n]|\\.)*\"               { yylval.chaine = lexer_strdup(yytext); return CHAINE_LIT; }
+\"([^"\\\r\n]|\\.)*                 {
                                         nb_erreurs_lexicales++;
                                         fprintf(stderr, "Ligne %d : chaine non fermee '%s'\n", yylineno, yytext);
                                     }

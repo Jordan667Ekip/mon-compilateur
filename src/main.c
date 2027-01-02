@@ -10,6 +10,7 @@
 #include "ast.h"
 
 extern int yyparse(void);
+extern int yylex_destroy(void);
 extern FILE *yyin;
 extern int yylineno;
 extern ASTNode *ast_racine;
@@ -72,6 +73,7 @@ int main(int argc, char **argv) {
     if (chemin_fichier && yyin) {
         fclose(yyin);
     }
+    yylex_destroy();
 
     if (code_parse != 0 || nb_erreurs_syntaxiques > 0 || nb_erreurs_lexicales > 0) {
         fprintf(stderr,

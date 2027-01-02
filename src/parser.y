@@ -96,9 +96,9 @@ liste_declarations
 
 declaration
     : liste_identifiants DEUX_POINTS type_scalaire POINT_VIRGULE
-        { $$ = ast_creer_decl_scalaire($1, $3, yylineno); }
+        { $$ = ast_creer_decl_scalaire($1, $3, $1 ? $1->ligne : yylineno); }
     | liste_identifiants DEUX_POINTS TABLEAU CROCHET_OUVRANT ENTIER_LIT CROCHET_FERMANT DE type_scalaire POINT_VIRGULE
-        { $$ = ast_creer_decl_tableau($1, $5, $8, yylineno); }
+        { $$ = ast_creer_decl_tableau($1, $5, $8, $1 ? $1->ligne : yylineno); }
     ;
 
 liste_identifiants
@@ -143,17 +143,17 @@ lvalue
 /* 2.5. Affectation, lecture et ecriture */
 affectation
     : lvalue AFFECTATION expression POINT_VIRGULE
-        { $$ = ast_creer_affectation($1, $3, yylineno); }
+        { $$ = ast_creer_affectation($1, $3, $1 ? $1->ligne : yylineno); }
     ;
 
 lecture
     : LIRE PAREN_OUVRANTE lvalue PAREN_FERMANTE POINT_VIRGULE
-        { $$ = ast_creer_lecture($3, yylineno); }
+        { $$ = ast_creer_lecture($3, $3 ? $3->ligne : yylineno); }
     ;
 
 ecriture
     : ECRIRE PAREN_OUVRANTE liste_expressions PAREN_FERMANTE POINT_VIRGULE
-        { $$ = ast_creer_ecrire($3, yylineno); }
+        { $$ = ast_creer_ecrire($3, $3 ? $3->ligne : yylineno); }
     ;
 
 liste_expressions
@@ -166,7 +166,7 @@ liste_expressions
 /* 2.6. Boucle POUR */
 boucle_pour
     : POUR IDENTIFIANT AFFECTATION expression JUSQUA expression pas_opt FAIRE liste_instructions FIN_POUR POINT_VIRGULE
-        { $$ = ast_creer_pour($2, $4, $6, $7, $9, yylineno); }
+        { $$ = ast_creer_pour($2, $4, $6, $7, $9, $4 ? $4->ligne : yylineno); }
     ;
 
 pas_opt
@@ -179,7 +179,7 @@ pas_opt
 /* 2.7. Boucle TANT_QUE */
 boucle_tantque
     : TANT_QUE expression FAIRE liste_instructions FIN_TANT_QUE POINT_VIRGULE
-        { $$ = ast_creer_tantque($2, $4, yylineno); }
+        { $$ = ast_creer_tantque($2, $4, $2 ? $2->ligne : yylineno); }
     ;
 
 /* 2.8. Boucle REPETER */

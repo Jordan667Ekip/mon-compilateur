@@ -256,6 +256,53 @@ class TestRunner:
         self.check(rc_bad_opt == 2, "Option CLI invalide retourne le code 2")
         self.check(rc_no_file == 2, "Fichier introuvable retourne le code 2")
 
+    def test_recursive_boundary_and_stress_cases(self):
+        print("\n7. Tests recursifs de robustesse, cas limites supplementaires et test de charge O(1)")
+        # 7.1 Indexation imbriquee t[t[t[i + 1] * 2] - 1], parentheses profondes et chaine echappee
+        deep_prog = (
+            'Algorithme ImbricationProfonde\n'
+            'Variables\n'
+            '    i, x : Entier;\n'
+            '    t : Tableau[10] De Entier;\n'
+            'Debut\n'
+            '    x <- ((((((1 + 2) * 3) - 4) / 5)));\n'
+            '    t[t[t[i + 1] * 2] - 1] <- x;\n'
+            '    Ecrire("Citation : \\"ok\\"");\n'
+            '    Fin // commentaire en fin de fichier sans retour chariot'
+        ).encode("utf-8")
+        rc, out, err = self.run_cmd([self.compiler, "--ast", "-q"], stdin_bytes=deep_prog)
+        self.check(
+            rc == 0 and err.strip() == "" and "TAB(t)\n        BINOP(-)\n          TAB(t)" in out,
+            "Indexation imbriquee t[t[t[...]]], parentheses profondes, chaine echappee et EOF sans \\n",
+            err,
+        )
+
+        # 7.2 Test de charge : 1000 instructions consecutives (preuve pile LALR(1) bornee en O(1))
+        body_1000 = "\n".join(f"    x <- x + {k};" for k in range(1000))
+        big_prog = f"Algorithme Charge1000\nVariables\n    x : Entier;\nDebut\n{body_1000}\nFin\n".encode("utf-8")
+        rc_big, _, err_big = self.run_cmd([self.compiler, "-q"], stdin_bytes=big_prog)
+        self.check(rc_big == 0 and err_big.strip() == "", "Test de charge : 1000 instructions reduites sans debordement de pile")
+
+        # 7.3 Micro-cas invalides couvrant chaque frontiere grammaticale restante
+        extra_invalids = [
+            ("Fichier vide", ""),
+            ("Commentaire seul sans programme", "// uniquement un commentaire\n"),
+            ("Algorithme sans identifiant", "Algorithme\nDebut\nFin\n"),
+            ("Mot-cle Fin manquant (EOF premature)", "Algorithme A\nVariables\n x : Entier;\nDebut\n x <- 1;\n"),
+            ("FinTantQue sans point-virgule", "Algorithme A\nVariables\n i:Entier;\nDebut\n TantQue i<3 Faire i<-i+1; FinTantQue\nFin\n"),
+            ("Repeter JusquA sans point-virgule", "Algorithme A\nVariables\n i:Entier;\nDebut\n Repeter i<-1; JusquA i=1\nFin\n"),
+            ("Indice de tableau vide t[]", "Algorithme A\nVariables\n t:Tableau[5] De Entier;\nDebut\n t[] <- 1;\nFin\n"),
+            ("Mot-cle De manquant dans Tableau", "Algorithme A\nVariables\n t:Tableau[5] Entier;\nDebut\nFin\n"),
+            ("Mot-cle Faire manquant dans Pour", "Algorithme A\nVariables\n i:Entier;\nDebut\n Pour i<-0 JusquA 5 Ecrire(i); FinPour;\nFin\n"),
+            ("Mot-cle Faire manquant dans TantQue", "Algorithme A\nVariables\n i:Entier;\nDebut\n TantQue i<5 i<-i+1; FinTantQue;\nFin\n"),
+            ("Operateur binaire * utilise en unaire", "Algorithme A\nVariables\n x:Entier;\nDebut\n x <- *3;\nFin\n"),
+            ("Virgule pendante dans declaration", "Algorithme A\nVariables\n a, b, : Entier;\nDebut\nFin\n"),
+            ("Virgule pendante dans Ecrire", "Algorithme A\nDebut\n Ecrire(1, );\nFin\n"),
+        ]
+        for label, src in extra_invalids:
+            rc_inv, _, err_inv = self.run_cmd([self.compiler, "-q"], stdin_bytes=src.encode("utf-8"))
+            self.check(rc_inv != 0 and len(err_inv.strip()) > 0, f"Rejet cas limite : {label}")
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -277,6 +324,7 @@ def main():
     runner.test_invalid_files()
     runner.test_ast_priorities_and_constructions()
     runner.test_cross_platform_encodings_and_cli()
+    runner.test_recursive_boundary_and_stress_cases()
 
     print(f"\nBILAN FINAL : {runner.passed} test(s) reussi(s), {runner.failed} echec(s).")
     sys.exit(0 if runner.failed == 0 else 1)

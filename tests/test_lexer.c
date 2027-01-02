@@ -3,6 +3,7 @@
 #include "tokens.h"
 
 extern int yylex(void);
+extern int yylex_destroy(void);
 extern int yylineno;
 extern char *yytext;
 extern FILE *yyin;
@@ -38,6 +39,7 @@ int main(int argc, char **argv) {
     if (argc > 1 && yyin) {
         fclose(yyin);
     }
+    yylex_destroy();
 
     return (nb_erreurs_lexicales == 0) ? EXIT_SUCCESS : EXIT_FAILURE;
 }
