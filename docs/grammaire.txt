@@ -1,0 +1,337 @@
+================================================================================
+GRAMMAIRE FORMELLE G = (N, T, P, S) — PROJET 3 : BOUCLES ET TABLEAUX
+================================================================================
+
+Cette grammaire décrit un langage algorithmique contenant :
+- les déclarations de variables simples et de tableaux ;
+- les affectations, la lecture et l'écriture ;
+- les boucles POUR, TANT_QUE et REPETER ;
+- les expressions arithmétiques, comparaisons et expressions logiques.
+
+La structure conditionnelle SI / SINON / SINON_SI est volontairement exclue,
+car le projet porte sur les boucles et les tableaux.
+
+CONVENTIONS
+-----------
+- epsilon signifie « chaîne vide » : une construction facultative ou une liste vide.
+- Les mots entre chevrons, par exemple <programme>, sont des non-terminaux.
+- Les noms en MAJUSCULES sont des terminaux (jetons retournés par Flex).
+- Les exemples de lexèmes entre parenthèses indiquent leur écriture dans le
+  langage source.
+- Les mots-clés ne sont pas sensibles à la casse uniquement si le lexer le prévoit.
+
+
+1. QUADRUPLET FORMEL
+--------------------
+
+Une grammaire formelle est définie par G = (N, T, P, S).
+
+S = <programme>
+
+N = {
+  <programme>, <bloc_variables_opt>, <liste_declarations>, <declaration>,
+  <liste_identifiants>, <type_scalaire>, <liste_instructions>, <instruction>,
+  <lvalue>, <affectation>, <lecture>, <ecriture>, <liste_expressions>,
+  <boucle_pour>, <pas_opt>, <boucle_tantque>, <boucle_repeter>,
+  <expression>, <expr_ou>, <expr_et>, <expr_non>, <expr_comparaison>,
+  <operateur_comparaison>, <expr_arith>, <terme>, <facteur>
+}
+
+T = {
+  ALGORITHME, VARIABLES, DEBUT, FIN, TABLEAU, DE,
+  TYPE_ENTIER, TYPE_REEL, TYPE_CHAINE, TYPE_BOOLEEN,
+  POUR, JUSQUA, FAIRE, FIN_POUR, PAS,
+  TANT_QUE, FIN_TANT_QUE, REPETER,
+  LIRE, ECRIRE, ET, OU, NON,
+  AFFECTATION (<-),
+  INF_EGAL (<=), SUP_EGAL (>=), DIFF (<>),
+  INF (<), SUP (>), EGAL (=),
+  PLUS (+), MOINS (-), MULT (*), DIV (/),
+  CROCHET_OUVRANT ([), CROCHET_FERMANT (]),
+  PAREN_OUVRANTE ((), PAREN_FERMANTE ()),
+  POINT_VIRGULE (;), DEUX_POINTS (:), VIRGULE (,),
+  IDENTIFIANT, ENTIER_LIT, REEL_LIT, CHAINE_LIT, BOOLEEN_LIT
+}
+
+Remarque : les symboles comme « Entier », « Reel », « Chaine » et « Booleen »
+dans les productions sont représentés par les terminaux TYPE_ENTIER,
+TYPE_REEL, TYPE_CHAINE et TYPE_BOOLEEN.
+
+
+2. PRODUCTIONS BNF (P)
+----------------------
+
+2.1. Structure générale du programme
+
+<programme>          ::= ALGORITHME IDENTIFIANT
+                         <bloc_variables_opt>
+                         DEBUT <liste_instructions> FIN
+
+<bloc_variables_opt> ::= VARIABLES <liste_declarations>
+                       | epsilon
+
+2.2. Déclarations des variables et des tableaux
+
+<liste_declarations> ::= <declaration>
+                       | <liste_declarations> <declaration>
+
+<declaration>        ::= <liste_identifiants> DEUX_POINTS
+                         <type_scalaire> POINT_VIRGULE
+                       | <liste_identifiants> DEUX_POINTS
+                         TABLEAU CROCHET_OUVRANT ENTIER_LIT
+                         CROCHET_FERMANT DE <type_scalaire>
+                         POINT_VIRGULE
+
+<liste_identifiants> ::= IDENTIFIANT
+                       | <liste_identifiants> VIRGULE IDENTIFIANT
+
+<type_scalaire>      ::= TYPE_ENTIER
+                       | TYPE_REEL
+                       | TYPE_CHAINE
+                       | TYPE_BOOLEEN
+
+2.3. Liste et types d'instructions
+
+<liste_instructions> ::= <instruction>
+                       | <liste_instructions> <instruction>
+                       | epsilon
+
+<instruction>        ::= <affectation>
+                       | <lecture>
+                       | <ecriture>
+                       | <boucle_pour>
+                       | <boucle_tantque>
+                       | <boucle_repeter>
+
+2.4. Variables simples et éléments de tableaux
+
+<lvalue>             ::= IDENTIFIANT
+                       | IDENTIFIANT CROCHET_OUVRANT <expression>
+                         CROCHET_FERMANT
+
+2.5. Affectation, lecture et écriture
+
+<affectation>        ::= <lvalue> AFFECTATION <expression>
+                         POINT_VIRGULE
+
+<lecture>            ::= LIRE PAREN_OUVRANTE <lvalue>
+                         PAREN_FERMANTE POINT_VIRGULE
+
+<ecriture>           ::= ECRIRE PAREN_OUVRANTE <liste_expressions>
+                         PAREN_FERMANTE POINT_VIRGULE
+
+<liste_expressions>  ::= <expression>
+                       | <liste_expressions> VIRGULE <expression>
+
+2.6. Boucle POUR
+
+<boucle_pour>        ::= POUR IDENTIFIANT AFFECTATION <expression>
+                         JUSQUA <expression> <pas_opt>
+                         FAIRE <liste_instructions> FIN_POUR
+                         POINT_VIRGULE
+
+<pas_opt>            ::= PAS <expression>
+                       | epsilon
+
+2.7. Boucle TANT_QUE
+
+<boucle_tantque>     ::= TANT_QUE <expression>
+                         FAIRE <liste_instructions>
+                         FIN_TANT_QUE POINT_VIRGULE
+
+2.8. Boucle REPETER
+
+<boucle_repeter>     ::= REPETER <liste_instructions>
+                         JUSQUA <expression> POINT_VIRGULE
+
+2.9. Expressions
+
+<expression>         ::= <expr_ou>
+
+<expr_ou>            ::= <expr_ou> OU <expr_et>
+                       | <expr_et>
+
+<expr_et>            ::= <expr_et> ET <expr_non>
+                       | <expr_non>
+
+<expr_non>            ::= NON <expr_non>
+                       | <expr_comparaison>
+
+<expr_comparaison>   ::= <expr_arith>
+                       | <expr_arith> <operateur_comparaison> <expr_arith>
+
+<operateur_comparaison>
+                     ::= EGAL
+                       | DIFF
+                       | INF
+                       | INF_EGAL
+                       | SUP
+                       | SUP_EGAL
+
+<expr_arith>         ::= <expr_arith> PLUS <terme>
+                       | <expr_arith> MOINS <terme>
+                       | <terme>
+
+<terme>              ::= <terme> MULT <facteur>
+                       | <terme> DIV <facteur>
+                       | <facteur>
+
+<facteur>            ::= ENTIER_LIT
+                       | REEL_LIT
+                       | CHAINE_LIT
+                       | BOOLEEN_LIT
+                       | <lvalue>
+                       | PAREN_OUVRANTE <expression> PAREN_FERMANTE
+                       | MOINS <facteur>
+
+FIN DE LA GRAMMAIRE
+================================================================================
+
+3. PRIORITES ET ASSOCIATIVITE
+-----------------------------
+
+La hiérarchie des non-terminaux impose les priorités suivantes, de la plus
+faible à la plus forte :
+
+1. OU                         associativité à gauche
+2. ET                         associativité à gauche
+3. NON                        associativité à droite
+4. =, <>, <, <=, >, >=        un seul opérateur de comparaison par expression
+5. +, -                       associativité à gauche
+6. *, /                       associativité à gauche
+7. - unaire                   priorité supérieure à * et / dans cette grammaire
+8. Parenthèses et accès T[i]  priorité maximale
+
+Exemples d'interprétation :
+
+- A + B * C signifie A + (B * C).
+- A - B - C signifie (A - B) - C.
+- NON A = B est analysé selon la structure de <expr_non> :
+  NON s'applique à une expression de comparaison.
+- A < B ET C < D signifie (A < B) ET (C < D).
+- A OU B ET C signifie A OU (B ET C).
+
+Les parenthèses permettent de modifier explicitement l'ordre d'évaluation.
+
+
+4. RESOLUTION DES CONFLITS
+--------------------------
+
+La grammaire est structurée pour éviter les ambiguïtés syntaxiques principales :
+
+- Chaque boucle possède un mot-clé de fermeture ou de terminaison explicite :
+  FIN_POUR pour POUR, FIN_TANT_QUE pour TANT_QUE et JUSQUA pour REPETER.
+- La hiérarchie <expr_ou> -> <expr_et> -> <expr_non> ->
+  <expr_comparaison> -> <expr_arith> -> <terme> -> <facteur>
+  encode les priorités des opérateurs.
+- Les productions de <expr_arith>, <terme>, <expr_et> et <expr_ou>
+  sont récursives à gauche, ce qui exprime l'associativité à gauche.
+- La récursion à droite de <expr_non> permet les négations successives.
+- La production de <expr_comparaison> n'autorise qu'un seul opérateur de
+  comparaison au même niveau. Une expression telle que A < B < C doit donc
+  être refusée par cette grammaire, sauf si elle est explicitement parenthésée
+  et que les types obtenus rendent cette expression valide.
+
+ATTENTION :
+Une grammaire écrite sur papier ne garantit pas à elle seule l'absence de
+conflits dans une implémentation Bison. Il faut compiler le fichier parser.y
+avec Bison et examiner les avertissements de conflits. La classe LALR(1) et
+l'absence de conflits doivent être confirmées par cette vérification réelle.
+
+
+5. CORRESPONDANCE AVEC FLEX ET BISON
+------------------------------------
+
+Les terminaux de cette grammaire doivent être déclarés dans parser.y et retournés
+par lexer.l. Les noms doivent être strictement identiques dans les deux fichiers.
+
+Exemple de correspondance :
+
+Lexème dans le programme       Jeton retourné par Flex
+-------------------------      ------------------------
+Algorithme                     ALGORITHME
+Variables                      VARIABLES
+Début                          DEBUT
+Fin                            FIN
+Tableau                        TABLEAU
+De                             DE
+Entier                         TYPE_ENTIER
+Reel                           TYPE_REEL
+Chaine                         TYPE_CHAINE
+Booleen                        TYPE_BOOLEEN
+Pour                           POUR
+JusquA                         JUSQUA
+Faire                          FAIRE
+FinPour                        FIN_POUR
+Pas                            PAS
+TantQue                        TANT_QUE
+FinTantQue                     FIN_TANT_QUE
+Repeter                        REPETER
+Lire                           LIRE
+Ecrire                         ECRIRE
+Et                             ET
+Ou                             OU
+Non                            NON
+<-                             AFFECTATION
+identifiant                    IDENTIFIANT
+constante entière              ENTIER_LIT
+constante réelle               REEL_LIT
+constante chaîne               CHAINE_LIT
+Vrai / Faux                    BOOLEEN_LIT
+
+Les signes de ponctuation et opérateurs (+, -, *, /, =, <, <=, >, >=, <>,
+[, ], (, ), ;, :, ,) doivent également être reconnus par le lexer et associés
+aux terminaux correspondants.
+
+Dans Bison, le symbole de départ doit être :
+
+%start programme
+
+Les noms exacts des tokens et des non-terminaux dans parser.y doivent respecter
+la convention utilisée dans cette grammaire. Les actions sémantiques en C
+(analyse des types, déclarations, bornes des tableaux, etc.) sont ajoutées dans
+parser.y ou dans les modules C associés ; elles ne sont pas définies par la BNF.
+
+
+6. LIMITES DE LA GRAMMAIRE ET CONTRÔLES SÉMANTIQUES
+--------------------------------------------------
+
+La grammaire décrit la forme des programmes. Elle ne suffit pas à vérifier
+toutes les règles du langage. L'analyse sémantique doit notamment contrôler :
+
+- qu'une variable utilisée a été déclarée ;
+- qu'une variable n'est pas déclarée plusieurs fois dans la même portée ;
+- que le type d'une valeur affectée est compatible avec celui de la variable ;
+- qu'un indice de tableau est de type entier ;
+- que l'indice d'un tableau respecte les bornes autorisées ;
+- que la taille déclarée d'un tableau est strictement positive ;
+- que les opérateurs arithmétiques sont appliqués à des types numériques ;
+- que les opérateurs logiques sont appliqués à des expressions booléennes ;
+- que les comparaisons portent sur des types compatibles ;
+- que les expressions utilisées comme conditions de boucles respectent
+  les règles de typage définies par le langage ;
+- que le pas d'une boucle POUR respecte les règles définies par le projet.
+
+Ces contrôles relèvent de l'analyse sémantique et ne doivent pas être confondus
+avec l'analyse syntaxique.
+
+
+7. CHECK-LIST DE VALIDATION
+---------------------------
+
+[ ] Le symbole initial est <programme>.
+[ ] Les terminaux de parser.y correspondent aux tokens retournés par lexer.l.
+[ ] Les déclarations de variables simples sont reconnues.
+[ ] Les déclarations de tableaux sont reconnues.
+[ ] Les affectations simples et les affectations dans un tableau sont reconnues.
+[ ] Lire et Ecrire sont reconnus.
+[ ] Les trois boucles POUR, TANT_QUE et REPETER sont reconnues.
+[ ] Les boucles imbriquées sont testées.
+[ ] Les expressions arithmétiques respectent les priorités.
+[ ] Les expressions logiques respectent les priorités.
+[ ] Les parenthèses modifient correctement l'ordre d'analyse.
+[ ] Bison est exécuté sur parser.y et ses éventuels conflits sont examinés.
+[ ] Les tests syntaxiques valides et invalides sont exécutés.
+[ ] Les contrôles sémantiques sont testés séparément.
+
+
