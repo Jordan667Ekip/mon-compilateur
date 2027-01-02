@@ -1,0 +1,7 @@
+// Erreur : Lire exige une <lvalue>, pas une expression arithmetique
+Algorithme LireExpression
+Variables
+    n : Entier;
+Debut
+    Lire(n + 1);
+Fin

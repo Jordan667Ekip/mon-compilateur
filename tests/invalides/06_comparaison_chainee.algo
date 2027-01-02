@@ -1,0 +1,8 @@
+// Erreur : <expr_comparaison> n'autorise qu'un seul comparateur au meme niveau (§4)
+Algorithme ComparaisonChainee
+Variables
+    a, b, c : Entier;
+    ok : Booleen;
+Debut
+    ok <- a < b < c;
+Fin

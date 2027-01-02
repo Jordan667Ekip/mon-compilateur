@@ -1,0 +1,34 @@
+Algorithme TroisBoucles
+Variables
+    i, n, acc : Entier;
+    t : Tableau[10] De Entier;
+Debut
+    n <- 10;
+    acc <- 0;
+
+    // Boucle POUR sans PAS
+    Pour i <- 0 JusquA n - 1 Faire
+        t[i] <- i + 1;
+    FinPour;
+
+    // Boucle POUR avec PAS positif puis negatif
+    Pour i <- 0 JusquA n - 1 Pas 2 Faire
+        acc <- acc + t[i];
+    FinPour;
+
+    Pour i <- n - 1 JusquA 0 Pas -1 Faire
+        Ecrire(t[i]);
+    FinPour;
+
+    // Boucle TANT_QUE
+    i <- 0;
+    TantQue i < n Faire
+        acc <- acc + i;
+        i <- i + 1;
+    FinTantQue;
+
+    // Boucle REPETER ... JUSQUA
+    Repeter
+        i <- i - 1;
+    JusquA i <= 0;
+Fin

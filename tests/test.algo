@@ -6,11 +6,11 @@ Debut
  	lire(n);
 	pour i <- 0 JusquA n-1 Faire 
 		t[i]<- i*2;
-	FinPour
+	FinPour;
 	TantQue n>0 Faire 
 		Ecrire(t[n]);
 		n <- n-1;
-	FinTanque;
+	FinTantQue;
         Repeter 
 	         n <-n+1;
         JusquA n=10;

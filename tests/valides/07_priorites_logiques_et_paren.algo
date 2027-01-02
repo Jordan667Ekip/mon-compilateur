@@ -1,0 +1,28 @@
+Algorithme PrioritesLogiquesEtParentheses
+Variables
+    a, b, c, d, r_paren : Entier;
+    p, q, r, b1, b2, b3, b4, b5 : Booleen;
+Debut
+    a <- 1;
+    b <- 2;
+    c <- 3;
+    d <- 4;
+
+    // Parentheses modifiant l'ordre arithmetique : (a + b) * (c - d)
+    r_paren <- (a + b) * (c - d);
+
+    // ET plus prioritaire que OU : p Ou (q Et r)
+    b1 <- p Ou q Et r;
+
+    // NON applique a une comparaison : Non (a = b)
+    b2 <- Non a = b;
+
+    // Associativite a droite de NON : Non (Non p)
+    b3 <- Non Non p;
+
+    // Combinaison complete des comparateurs : ((a < b) Et (c >= d)) Ou (a <> d)
+    b4 <- a < b Et c >= d Ou a <> d;
+
+    // Parentheses modifiant l'ordre logique et comparaison parenthesee
+    b5 <- (p Ou q) Et Non (a <= b) Ou ((c > d) = Faux);
+Fin

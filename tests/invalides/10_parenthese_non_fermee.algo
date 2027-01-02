@@ -1,0 +1,7 @@
+// Erreur : parenthese ouvrante non fermee dans une expression
+Algorithme ParentheseNonFermee
+Variables
+    a, b, c, x : Entier;
+Debut
+    x <- (a + b * c;
+Fin

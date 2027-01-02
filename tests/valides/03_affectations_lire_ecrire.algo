@@ -1,0 +1,13 @@
+Algorithme AffectationsEtEntreesSorties
+Variables
+    i, n, x : Entier;
+    t : Tableau[15] De Entier;
+Debut
+    Lire(n);
+    i <- 0;
+    Lire(t[i]);
+    t[i + 1] <- t[i] * 2 + 3;
+    x <- t[2 * i + 1];
+    Ecrire(x);
+    Ecrire("Element ", i + 1, " = ", t[i + 1], ", vrai=", Vrai);
+Fin

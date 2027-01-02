@@ -1,0 +1,9 @@
+// Erreur : boucle REPETER sans clause de terminaison JUSQUA (§2.8)
+Algorithme RepeterSansJusquA
+Variables
+    i : Entier;
+Debut
+    i <- 0;
+    Repeter
+        i <- i + 1;
+Fin

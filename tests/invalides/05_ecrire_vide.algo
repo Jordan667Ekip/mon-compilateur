@@ -1,0 +1,5 @@
+// Erreur : Ecrire exige au moins une expression dans <liste_expressions>
+Algorithme EcrireVide
+Debut
+    Ecrire();
+Fin

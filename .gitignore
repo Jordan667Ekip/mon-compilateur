@@ -1,0 +1,14 @@
+# Fichiers generes par Flex, Bison et GCC
+*.o
+*.obj
+*.exe
+*.out
+*.yy.c
+*.tab.c
+*.tab.h
+*.output
+compilateur
+parser
+test_lexer
+lexer.c
+build/

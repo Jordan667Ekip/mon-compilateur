@@ -1,0 +1,18 @@
+Algorithme PrioritesArithmetiques
+Variables
+    a, b, c, r1, r2, r3, r4, r5 : Entier;
+Debut
+    a <- 10;
+    b <- 3;
+    c <- 2;
+    // Doit etre analyse comme a + (b * c)
+    r1 <- a + b * c;
+    // Associativite a gauche : (a - b) - c
+    r2 <- a - b - c;
+    // Moins unaire plus fort que * : (-a) * b
+    r3 <- -a * b;
+    // Double negation unaire : -(-a)
+    r4 <- --a;
+    // Associativite a gauche de / et * : (a / b) * c
+    r5 <- a / b * c;
+Fin

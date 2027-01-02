@@ -1,0 +1,10 @@
+// Erreur : le compteur d'une boucle POUR doit etre un IDENTIFIANT simple, pas t[i] (§2.6)
+Algorithme PourCompteurTableau
+Variables
+    i : Entier;
+    t : Tableau[5] De Entier;
+Debut
+    Pour t[i] <- 0 JusquA 4 Faire
+        Ecrire(i);
+    FinPour;
+Fin

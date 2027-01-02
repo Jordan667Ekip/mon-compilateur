@@ -1,0 +1,17 @@
+Algorithme DeclarationsCompletes
+Variables
+    i, j, n : Entier;
+    moyenne, somme : Reel;
+    titre : Chaine;
+    trouve, actif : Booleen;
+    notes : Tableau[20] De Reel;
+    indices, compteurs : Tableau[10] De Entier;
+    noms : Tableau[5] De Chaine;
+    masques : Tableau[8] De Booleen;
+Debut
+    n <- 10;
+    moyenne <- 14.75;
+    titre <- "Resultats";
+    trouve <- Vrai;
+    actif <- faux;
+Fin

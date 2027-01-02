@@ -1,0 +1,10 @@
+// Erreur : point-virgule obligatoire apres FinPour (§2.6)
+Algorithme FinPourSansPointVirgule
+Variables
+    i : Entier;
+Debut
+    Pour i <- 0 JusquA 5 Faire
+        Ecrire(i);
+    FinPour
+    Ecrire("fin");
+Fin

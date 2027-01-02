@@ -1,0 +1,30 @@
+Algorithme BouclesImbriquees
+Variables
+    i, j, k, n, tmp : Entier;
+    a, b : Tableau[10] De Entier;
+Debut
+    n <- 5;
+    Pour i <- 0 JusquA n - 1 Pas 1 Faire
+        a[i] <- n - i;
+        j <- 0;
+        TantQue j <= i Faire
+            k <- j;
+            Repeter
+                b[k] <- a[i] * (k + 1);
+                k <- k + 1;
+            JusquA k > i;
+            j <- j + 1;
+        FinTantQue;
+    FinPour;
+
+    // Tri par insertion avec Pour + TantQue imbriques
+    Pour i <- 1 JusquA n - 1 Faire
+        tmp <- a[i];
+        j <- i - 1;
+        TantQue j >= 0 Et a[j] > tmp Faire
+            a[j + 1] <- a[j];
+            j <- j - 1;
+        FinTantQue;
+        a[j + 1] <- tmp;
+    FinPour;
+Fin

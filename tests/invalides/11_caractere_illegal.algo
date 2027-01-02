@@ -1,0 +1,7 @@
+// Erreur lexicale : caractere '@' hors alphabet du langage
+Algorithme CaractereIllegal
+Variables
+    x : Entier;
+Debut
+    x <- 10 @ 2;
+Fin

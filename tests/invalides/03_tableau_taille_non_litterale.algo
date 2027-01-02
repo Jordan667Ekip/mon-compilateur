@@ -1,0 +1,7 @@
+// Erreur : la taille d'un tableau doit etre un ENTIER_LIT, pas un identifiant
+Algorithme TailleNonLitterale
+Variables
+    n : Entier;
+    t : Tableau[n] De Entier;
+Debut
+Fin
