@@ -1,0 +1,5 @@
+// Erreur lexicale et syntaxique : constante chaine non refermee sur la ligne
+Algorithme ChaineNonFermee
+Debut
+    Ecrire("bonjour le monde);
+Fin

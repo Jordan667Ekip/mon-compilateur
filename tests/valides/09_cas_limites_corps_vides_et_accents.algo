@@ -1,0 +1,27 @@
+ALGORITHME CasLimitesCorpsVidesEtAccents
+VARIABLES
+    i : Entier;
+    x : Réel;
+    msg : Chaîne;
+    ok1, ok2, ok3, ok4 : Booléen;
+    tab_zero : TABLEAU[0] DE Entier;
+DÉBUT
+    // Corps de boucles vides (<liste_instructions> = epsilon)
+    POUR i <- 0 JUSQUÀ 0 FAIRE
+    FINPOUR;
+
+    TANTQUE faux FAIRE
+    FINTANTQUE;
+
+    RÉPÉTER
+    JUSQUÀ vrai;
+
+    // Casse mixte sur Vrai/Faux et associativite gauche OU / ET
+    ok1 <- vrai OU VRAI OU Faux;
+    ok2 <- Vrai ET faux ET FAUX;
+    ok3 <- 1 <= 2 ET 3 >= 2 ET 4 = 4 ET 5 <> 6 ET 1 < 2 ET 3 > 2;
+    ok4 <- NON NON Vrai;
+    x <- 3.14;
+    msg <- "";
+    ÉCRIRE(msg, x, ok1, ok2, ok3, ok4, tab_zero[0]);
+FIN

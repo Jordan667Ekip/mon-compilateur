@@ -1,0 +1,8 @@
+// Erreur syntaxique : jetons presents apres le mot-cle final FIN
+Algorithme InstructionsApresFin
+Variables
+    x : Entier;
+Debut
+    x <- 1;
+Fin
+x <- 2;

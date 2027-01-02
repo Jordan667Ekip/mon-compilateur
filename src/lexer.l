@@ -33,29 +33,30 @@ static char *lexer_strdup(const char *src) {
 
 %%
 
-[ \t\r\n]+                          { /* ignorer espaces et sauts de ligne */ }
+"\xef\xbb\xbf"                      { /* ignorer un eventuel BOM UTF-8 en debut de fichier */ }
+[ \t\r\n]+                          { /* ignorer espaces et sauts de ligne (LF et CRLF) */ }
 "//"[^\n]*                          { /* ignorer commentaires monolignes */ }
 
 "Algorithme"                        { return ALGORITHME; }
 "Variables"                         { return VARIABLES; }
-"Debut"|"D\xc3\xa9but"|"d\xc3\xa9but" { return DEBUT; }
+"Debut"|"D"("\xc3\xa9"|"\xc3\x89")"but" { return DEBUT; }
 "Fin"                               { return FIN; }
 "Tableau"                           { return TABLEAU; }
 "De"                                { return DE; }
 "Entier"                            { return TYPE_ENTIER; }
-"Reel"|"R\xc3\xa9el"|"r\xc3\xa9el"  { return TYPE_REEL; }
-"Chaine"|"Cha\xc3\xaene"|"cha\xc3\xaene" { return TYPE_CHAINE; }
-"Booleen"|"Bool\xc3\xa9en"|"bool\xc3\xa9en" { return TYPE_BOOLEEN; }
+"Reel"|"R"("\xc3\xa9"|"\xc3\x89")"el" { return TYPE_REEL; }
+"Chaine"|"Cha"("\xc3\xae"|"\xc3\x8e")"ne" { return TYPE_CHAINE; }
+"Booleen"|"Bool"("\xc3\xa9"|"\xc3\x89")"en" { return TYPE_BOOLEEN; }
 "Pour"                              { return POUR; }
-"JusquA"|"Jusqu\xc3\xa0"|"jusqu\xc3\xa0" { return JUSQUA; }
+"Jusqu"("A"|"\xc3\xa0"|"\xc3\x80")  { return JUSQUA; }
 "Faire"                             { return FAIRE; }
 "FinPour"                           { return FIN_POUR; }
 "Pas"                               { return PAS; }
 "TantQue"                           { return TANT_QUE; }
 "FinTantQue"                        { return FIN_TANT_QUE; }
-"Repeter"|"R\xc3\xa9p\xc3\xa9ter"|"r\xc3\xa9p\xc3\xa9ter" { return REPETER; }
+"Repeter"|"R"("\xc3\xa9"|"\xc3\x89")"p"("\xc3\xa9"|"\xc3\x89")"ter" { return REPETER; }
 "Lire"                              { return LIRE; }
-"Ecrire"|"\xc3\x89crire"|"\xc3\xa9crire" { return ECRIRE; }
+"Ecrire"|("\xc3\x89"|"\xc3\xa9")"crire" { return ECRIRE; }
 "Et"                                { return ET; }
 "Ou"                                { return OU; }
 "Non"                               { return NON; }
